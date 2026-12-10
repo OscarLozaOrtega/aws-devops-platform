@@ -37,3 +37,10 @@ def get_services():
             }
         ]
     }
+@app.get("/version")
+def get_version():
+    return {
+        "application": "CloudOps API",
+        "version": "1.0.0",
+        "environment": "development"
+    }

@@ -1,6 +1,7 @@
 
+from datetime import UTC, datetime
+
 from fastapi import FastAPI
-from datetime import datetime, timezone
 
 app = FastAPI(
     title="CloudOps API",
@@ -22,7 +23,7 @@ def root():
 def health_check():
     return {
         "status": "healthy",
-        "timestamp": datetime.now(timezone.utc).isoformat()
+        "timestamp": datetime.now(UTC).isoformat()
     }
 
 
@@ -36,4 +37,13 @@ def get_services():
                 "status": "running"
             }
         ]
+    }
+
+
+@app.get("/version")
+def get_version():
+    return {
+        "application": "CloudOps API",
+        "version": "1.0.0",
+        "environment": "development"
     }

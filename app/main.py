@@ -1,7 +1,11 @@
 
+import os
 from datetime import UTC, datetime
 
 from fastapi import FastAPI
+
+APP_ENV = os.getenv("APP_ENV", "development")
+
 
 app = FastAPI(
     title="CloudOps API",
@@ -33,7 +37,7 @@ def get_services():
         "services": [
             {
                 "name": "cloudops-api",
-                "environment": "development",
+                "environment": APP_ENV,
                 "status": "running"
             }
         ]
@@ -45,5 +49,5 @@ def get_version():
     return {
         "application": "CloudOps API",
         "version": "1.0.0",
-        "environment": "development"
+        "environment": APP_ENV
     }

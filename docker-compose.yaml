@@ -1,0 +1,16 @@
+
+services:
+  cloudops-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+
+    container_name: cloudops-api
+
+    ports:
+      - "8000:8000"
+
+    restart: unless-stopped
+
+    environment:
+      APP_ENV: development
